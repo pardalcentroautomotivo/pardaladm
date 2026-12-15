@@ -13,5 +13,24 @@
 </head>
 <body>
 <div id="root"></div>
+<script>
+// Botão "Demandas para a gestão" no menu Mais (abre demandas.html)
+(function () {
+  function poe() {
+    if (document.getElementById('dm-link')) return;
+    var bs = document.querySelectorAll('button.soon.go');
+    for (var i = 0; i < bs.length; i++) {
+      if (bs[i].textContent.indexOf('Cofre de senhas') < 0) continue;
+      var a = document.createElement('a');
+      a.id = 'dm-link'; a.className = 'soon go'; a.href = './demandas.html';
+      a.style.textDecoration = 'none'; a.style.color = 'inherit';
+      a.innerHTML = '<div><b>📨 Demandas para a gestão</b><div class="m">Pagamentos, funcionários e o dia a dia para o Thadeu.</div></div><span class="pill p-wait">Abrir</span>';
+      bs[i].parentNode.insertBefore(a, bs[i].nextSibling);
+      return;
+    }
+  }
+  new MutationObserver(poe).observe(document.getElementById('root'), { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
