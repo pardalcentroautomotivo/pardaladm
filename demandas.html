@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22303c">
+<title>Pardal | Demandas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#eef0f2;--card:#fff;--fg:#1d2329;--muted:#5d6873;--line:#d7dce1;--accent:#b8661a;--accent-fg:#fff;--accent-soft:#f6e7d6;--ok:#2e7d4f;--ok-soft:#dff1e6;--warn:#a45a00;--warn-soft:#fdebd2;--bad:#b3261e;--bad-soft:#fbe0de;--info:#2f5f8a;--info-soft:#dfeaf5;--head:#22303c;--head-fg:#f3f5f7;
+  --t-pagamento:#2e7d4f;--t-funcionario:#6a4bb8;--t-dia:#2f5f8a;--t-outro:#5d6873;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14191e;--card:#1d242b;--fg:#e8ecef;--muted:#9aa6b1;--line:#2f3942;--accent:#e08a3a;--accent-fg:#1a1208;--accent-soft:#3a2a1a;--ok:#6cc893;--ok-soft:#1d3426;--warn:#f0a94f;--warn-soft:#3b2b16;--bad:#f08c84;--bad-soft:#3d1f1d;--info:#8bb8e2;--info-soft:#1c2b3a;--head:#0f1418;--head-fg:#e8ecef;--t-pagamento:#6cc893;--t-funcionario:#b9a2f0;--t-dia:#8bb8e2;--t-outro:#9aa6b1;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14191e;--card:#1d242b;--fg:#e8ecef;--muted:#9aa6b1;--line:#2f3942;--accent:#e08a3a;--accent-fg:#1a1208;--accent-soft:#3a2a1a;--ok:#6cc893;--ok-soft:#1d3426;--warn:#f0a94f;--warn-soft:#3b2b16;--bad:#f08c84;--bad-soft:#3d1f1d;--info:#8bb8e2;--info-soft:#1c2b3a;--head:#0f1418;--head-fg:#e8ecef;--t-pagamento:#6cc893;--t-funcionario:#b9a2f0;--t-dia:#8bb8e2;--t-outro:#9aa6b1;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.4}
+.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;background:var(--head);color:var(--head-fg);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .marca{font:700 20px/1 var(--f-display);letter-spacing:.5px;text-transform:uppercase}
+header .marca span{color:var(--accent)}
+header a{color:var(--head-fg);font-size:14px;text-decoration:none;opacity:.85;white-space:nowrap}
+main{padding:16px;display:flex;flex-direction:column;gap:14px}
+h2{font:700 26px/1.05 var(--f-display);margin:0;letter-spacing:.2px}
+h3{font:700 18px/1.1 var(--f-display);margin:0;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.sub{color:var(--muted);margin:4px 0 0;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+input,textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip .pt{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.on{border-color:var(--fg);background:var(--fg);color:var(--card)}
+.switch{flex-direction:row;align-items:center;gap:10px;font-weight:600}
+.switch input{width:20px;height:20px;accent-color:var(--bad)}
+.btn{font:700 16px var(--f-body);border:0;border-radius:10px;padding:12px 16px;background:var(--accent);color:var(--accent-fg);cursor:pointer}
+.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.small{font-size:14px;padding:8px 12px;border-radius:8px}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.55;cursor:default}
+.tabs{display:flex;gap:6px}
+.tabs .chip{flex:1;justify-content:center}
+.lista{display:flex;flex-direction:column;gap:10px}
+.dem{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--tc,var(--line));border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.dem.urg{box-shadow:0 0 0 2px var(--bad) inset}
+.dem.feita{opacity:.78}
+.topo{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{font:700 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.4px;color:var(--tc);}
+.pill{font:700 12px/1 var(--f-body);border-radius:99px;padding:4px 8px;margin-left:auto}
+.p-nova{background:var(--info-soft);color:var(--info)}
+.p-vista{background:var(--warn-soft);color:var(--warn)}
+.p-feita{background:var(--ok-soft);color:var(--ok)}
+.p-urg{background:var(--bad);color:#fff;margin-left:0}
+.dem b.t{font-size:17px}
+.det{white-space:pre-wrap;color:var(--fg);font-size:15px}
+.m{color:var(--muted);font-size:13.5px}
+.venc{font-weight:700}
+.venc.atras{color:var(--bad)}.venc.hoje{color:var(--warn)}
+.resp{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:15px;white-space:pre-wrap}
+.resp b{font-size:13px;color:var(--muted);display:block;margin-bottom:2px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.vazio{color:var(--muted);text-align:center;padding:24px 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--card);padding:10px 16px;border-radius:10px;font-weight:600;z-index:20;max-width:90vw}
+.aviso{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.dem{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><div class="marca">Pardal <span>|</span> Demandas</div><a href="./">← Administrativo</a></header>
+  <main id="tela"><p class="vazio">Carregando…</p></main>
+</div>
+<script src="./config.js"></script>
+<script src="../patio-supabase.js"></script>
+<script>
+(() => {
+  const C = window.PARDAL_CONFIG || {};
+  const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ok = r => { if (r.error) throw new Error(r.error.message); return r.data; };
+  const TIPOS = [
+    { id: 'pagamento', nome: 'Pagamento', var: '--t-pagamento' },
+    { id: 'funcionario', nome: 'Funcionário', var: '--t-funcionario' },
+    { id: 'dia', nome: 'Dia a dia', var: '--t-dia' },
+    { id: 'outro', nome: 'Outro', var: '--t-outro' }
+  ];
+  const tipoDe = id => TIPOS.find(t => t.id === id) || TIPOS[3];
+  const brl = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const dm = iso => { const [y, m, d] = iso.split('-'); return d + '/' + m; };
+  const quando = iso => { const d = new Date(iso); return (ymd(d) === ymd(new Date()) ? 'hoje' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+  const parseBR = s => { s = String(s || '').trim().replace(/[R$\s]/g, ''); if (!s) return null; if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); const n = Number(s); return isFinite(n) ? n : NaN; };
+  function toast(m) { document.querySelectorAll('.toast').forEach(x => x.remove()); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+
+  let ME = null, lista = [], aba = 'abertas', novoAberto = false, respondendo = null, confApagar = null;
+
+  async function iniciar() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { $('#tela').innerHTML = `<div class="aviso"><h2>Entre primeiro</h2><p class="sub">Faça login no administrativo e depois volte aqui.</p><p><a class="btn" href="./" style="display:inline-block;text-decoration:none">Abrir o administrativo</a></p></div>`; return; }
+    const u = ok(await sb.from('adm_usuarios').select('user_id,nome,papel,ativo').eq('user_id', session.user.id).maybeSingle());
+    if (!u || !u.ativo || !['gestao', 'administrativo'].includes(u.papel)) { $('#tela').innerHTML = `<div class="aviso"><h2>Sem acesso</h2><p class="sub">Este espaço é só do administrativo e da gestão.</p></div>`; return; }
+    ME = { id: session.user.id, nome: u.nome || (session.user.email || '').split('@')[0], gestao: u.papel === 'gestao' };
+    novoAberto = !ME.gestao;
+    await carregar(); render();
+    try { sb.channel('adm_demandas').on('postgres_changes', { event: '*', schema: 'public', table: 'adm_demandas' }, () => atualizar()).subscribe(); } catch (e) {}
+    setInterval(atualizar, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
+  }
+  async function carregar() { lista = ok(await sb.from('adm_demandas').select('*').order('criado_em', { ascending: false }).limit(300)); }
+  let ocupadoForm = false;
+  async function atualizar() { if (ocupadoForm || respondendo) return; try { await carregar(); render(); } catch (e) {} }
+
+  const hoje = () => ymd(new Date());
+  function ordenar(L) {
+    return L.slice().sort((a, b) => (b.urgente - a.urgente) || ((a.vence_em || '9999') < (b.vence_em || '9999') ? -1 : (a.vence_em || '9999') > (b.vence_em || '9999') ? 1 : 0) || (a.criado_em < b.criado_em ? 1 : -1));
+  }
+
+  function cardHTML(d) {
+    const t = tipoDe(d.tipo), feita = d.status === 'resolvida';
+    const pill = feita ? '<span class="pill p-feita">Resolvida</span>' : d.status === 'vista' ? '<span class="pill p-vista">Vista</span>' : '<span class="pill p-nova">Nova</span>';
+    let venc = '';
+    if (d.vence_em) { const h = hoje(); const cls = !feita && d.vence_em < h ? ' atras' : !feita && d.vence_em === h ? ' hoje' : ''; venc = `<span class="venc${cls}">${!feita && d.vence_em < h ? 'Venceu ' + dm(d.vence_em) : d.vence_em === h ? 'Vence hoje' : 'Vence ' + dm(d.vence_em)}</span>`; }
+    const info = [d.valor != null ? '<b>' + brl(d.valor) + '</b>' : '', venc].filter(Boolean).join(' · ');
+    const dono = d.autor === ME.id;
+    let ac = '';
+    if (!feita) {
+      if (ME.gestao && d.status === 'aberta') ac += `<button class="btn small sec" data-a="vi" data-id="${d.id}">Vi</button>`;
+      if (ME.gestao) ac += `<button class="btn small sec" data-a="resp" data-id="${d.id}">${d.resposta ? 'Mudar resposta' : 'Responder'}</button>`;
+      if (ME.gestao || dono) ac += `<button class="btn small ok" data-a="feita" data-id="${d.id}">Resolvido</button>`;
+      if (ME.gestao || (dono && d.status === 'aberta')) ac += `<button class="btn small bad" data-a="apagar" data-id="${d.id}">${confApagar === d.id ? 'Toque de novo para apagar' : 'Apagar'}</button>`;
+    } else if (ME.gestao || dono) ac += `<button class="btn small sec" data-a="reabrir" data-id="${d.id}">Reabrir</button>`;
+    const respForm = respondendo === d.id ? `<label for="r-${d.id}">Resposta<textarea id="r-${d.id}" placeholder="Ex.: Pode pagar amanhã. / Vou falar com ele.">${esc(d.resposta || '')}</textarea></label><div class="acoes"><button class="btn small" data-a="enviar-resp" data-id="${d.id}">Enviar resposta</button><button class="btn small sec" data-a="cancelar-resp" data-id="${d.id}">Cancelar</button></div>` : '';
+    return `<article class="dem${d.urgente && !feita ? ' urg' : ''}${feita ? ' feita' : ''}" style="--tc:var(${t.var})">
+      <div class="topo">${d.urgente && !feita ? '<span class="pill p-urg">Urgente</span>' : ''}<span class="tag">${t.nome}</span>${pill}</div>
+      <b class="t">${esc(d.titulo)}</b>
+      ${d.detalhe ? `<div class="det">${esc(d.detalhe)}</div>` : ''}
+      ${info ? `<div>${info}</div>` : ''}
+      <div class="m">Enviada por ${esc(d.autor_nome || '—')} · ${quando(d.criado_em)}${feita && d.resolvido_em ? ' · resolvida ' + quando(d.resolvido_em) : ''}</div>
+      ${d.resposta && respondendo !== d.id ? `<div class="resp"><b>Resposta${d.respondido_em ? ' · ' + quando(d.respondido_em) : ''}</b>${esc(d.resposta)}</div>` : ''}
+      ${respForm}
+      ${ac ? `<div class="acoes">${ac}</div>` : ''}
+    </article>`;
+  }
+
+  function formHTML() {
+    if (!novoAberto) return `<button class="btn" id="abrir-novo">+ Nova demanda</button>`;
+    return `<form class="card" id="novo" novalidate>
+      <h3>Nova demanda</h3>
+      <div class="chips" id="n-tipo" role="group" aria-label="Tipo">${TIPOS.map((t, i) => `<button type="button" class="chip${i === 2 ? ' on' : ''}" data-t="${t.id}" aria-pressed="${i === 2}"><span class="pt" style="background:var(${t.var})"></span>${t.nome}</button>`).join('')}</div>
+      <label for="n-tit">O que é<input id="n-tit" maxlength="120" placeholder="Ex.: Lembrar de pagar a Cemig de Piranguinho" autocomplete="off"></label>
+      <label for="n-det"><span>Detalhes <span class="m">(opcional)</span></span><textarea id="n-det" placeholder="Tudo o que o Thadeu precisa saber para resolver."></textarea></label>
+      <div class="row" id="n-pag" hidden><label for="n-val"><span>Valor <span class="m">(opcional)</span></span><input id="n-val" inputmode="decimal" placeholder="0,00"></label><label for="n-ven">Vence em<input id="n-ven" type="date"></label></div>
+      <label class="switch" for="n-urg"><input type="checkbox" id="n-urg"> É urgente</label>
+      <button class="btn" type="submit" id="n-ok">Enviar demanda</button>
+      ${ME.gestao ? '<button class="btn sec" type="button" id="fechar-novo">Cancelar</button>' : ''}
+    </form>`;
+  }
+
+  function render() {
+    const abertas = ordenar(lista.filter(d => d.status !== 'resolvida'));
+    const feitas = lista.filter(d => d.status === 'resolvida').sort((a, b) => (a.resolvido_em || a.criado_em) < (b.resolvido_em || b.criado_em) ? 1 : -1);
+    const novas = lista.filter(d => d.status === 'aberta').length;
+    document.title = (ME.gestao && novas ? '(' + novas + ') ' : '') + 'Pardal | Demandas';
+    const L = aba === 'abertas' ? abertas : feitas;
+    const guardado = $('#novo') ? { tit: $('#n-tit').value, det: $('#n-det').value, val: $('#n-val').value, ven: $('#n-ven').value, urg: $('#n-urg').checked, tipo: ($('#n-tipo .chip.on') || {}).dataset?.t } : null;
+    $('#tela').innerHTML = `
+      <div><h2>${ME.gestao ? 'Demandas do administrativo' : 'Demandas para a gestão'}</h2>
+      <p class="sub">${ME.gestao ? (novas ? novas + ' nova(s) para você ver.' : 'Nada novo por enquanto.') : 'Tudo o que precisa chegar no Thadeu: pagamentos, funcionários e o dia a dia.'}</p></div>
+      ${formHTML()}
+      <div class="tabs" role="tablist"><button class="chip${aba === 'abertas' ? ' on' : ''}" data-aba="abertas" role="tab" aria-selected="${aba === 'abertas'}">Em aberto · ${abertas.length}</button><button class="chip${aba === 'feitas' ? ' on' : ''}" data-aba="feitas" role="tab" aria-selected="${aba === 'feitas'}">Resolvidas · ${feitas.length}</button></div>
+      <section class="lista" aria-live="polite">${L.length ? L.map(cardHTML).join('') : `<p class="vazio">${aba === 'abertas' ? 'Nenhuma demanda em aberto.' : 'Nenhuma demanda resolvida ainda.'}</p>`}</section>`;
+    if (guardado && $('#novo')) {
+      $('#n-tit').value = guardado.tit; $('#n-det').value = guardado.det; $('#n-val').value = guardado.val; $('#n-ven').value = guardado.ven; $('#n-urg').checked = guardado.urg;
+      if (guardado.tipo) marcarTipo(guardado.tipo);
+    }
+    ligar();
+  }
+
+  function marcarTipo(id) {
+    document.querySelectorAll('#n-tipo .chip').forEach(c => { const on = c.dataset.t === id; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+    $('#n-pag').hidden = id !== 'pagamento';
+  }
+
+  function ligar() {
+    const an = $('#abrir-novo'); if (an) an.onclick = () => { novoAberto = true; render(); $('#n-tit').focus(); };
+    const fn = $('#fechar-novo'); if (fn) fn.onclick = () => { novoAberto = false; render(); };
+    const nt = $('#n-tipo'); if (nt) nt.onclick = e => { const b = e.target.closest('.chip'); if (b) marcarTipo(b.dataset.t); };
+    const f = $('#novo');
+    if (f) f.onsubmit = async e => {
+      e.preventDefault();
+      const titulo = $('#n-tit').value.trim(); if (!titulo) { toast('Escreva o que é a demanda'); $('#n-tit').focus(); return; }
+      const tipo = ($('#n-tipo .chip.on') || {}).dataset?.t || 'dia';
+      const valor = tipo === 'pagamento' ? parseBR($('#n-val').value) : null;
+      if (Number.isNaN(valor) || (valor != null && valor <= 0)) { toast('Valor inválido'); $('#n-val').focus(); return; }
+      const b = $('#n-ok'); b.disabled = true; ocupadoForm = true;
+      try {
+        ok(await sb.from('adm_demandas').insert({ tipo, titulo, detalhe: $('#n-det').value.trim() || null, valor, vence_em: tipo === 'pagamento' ? ($('#n-ven').value || null) : null, urgente: $('#n-urg').checked, autor: ME.id, autor_nome: ME.nome }));
+        f.reset(); marcarTipo('dia'); ocupadoForm = false; aba = 'abertas'; if (ME.gestao) novoAberto = false;
+        await carregar(); render(); toast('Demanda enviada');
+      } catch (err) { b.disabled = false; ocupadoForm = false; toast(err.message); }
+    };
+    document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => { aba = b.dataset.aba; render(); });
+    document.querySelectorAll('.dem [data-a]').forEach(b => b.onclick = () => acao(b.dataset.a, +b.dataset.id, b));
+  }
+
+  async function acao(a, id, b) {
+    const d = lista.find(x => x.id === id); if (!d) return;
+    if (a === 'resp') { respondendo = id; render(); const t = $('#r-' + id); t.focus(); t.setSelectionRange(t.value.length, t.value.length); return; }
+    if (a === 'cancelar-resp') { respondendo = null; render(); return; }
+    if (a === 'apagar' && confApagar !== id) { confApagar = id; render(); setTimeout(() => { if (confApagar === id) { confApagar = null; render(); } }, 4000); return; }
+    const agora = new Date().toISOString();
+    let up = null, msg = '';
+    if (a === 'vi') { up = { status: 'vista' }; msg = 'Marcada como vista'; }
+    if (a === 'enviar-resp') { const r = $('#r-' + id).value.trim(); if (!r) { toast('Escreva a resposta'); return; } up = { resposta: r, respondido_em: agora, status: d.status === 'aberta' ? 'vista' : d.status }; msg = 'Resposta enviada'; }
+    if (a === 'feita') { up = { status: 'resolvida', resolvido_em: agora }; msg = 'Demanda resolvida'; }
+    if (a === 'reabrir') { up = { status: d.resposta ? 'vista' : 'aberta', resolvido_em: null }; msg = 'Demanda reaberta'; }
+    b.disabled = true;
+    try {
+      if (a === 'apagar') { const r = ok(await sb.from('adm_demandas').delete().eq('id', id).select('id')); confApagar = null; if (!r.length) throw new Error('Não deu para apagar: o Thadeu já viu esta demanda.'); msg = 'Demanda apagada'; }
+      else ok(await sb.from('adm_demandas').update(up).eq('id', id));
+      if (a === 'enviar-resp') respondendo = null;
+      await carregar(); render(); toast(msg);
+    } catch (err) { b.disabled = false; toast(err.message); }
+  }
+
+  iniciar().catch(e => { $('#tela').innerHTML = `<div class="aviso"><h2>Não deu para abrir</h2><p class="sub">${esc(e.message)}</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`; });
+})();
+</script>
+</body>
+</html>
